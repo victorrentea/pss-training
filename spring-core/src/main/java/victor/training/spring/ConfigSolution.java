@@ -14,8 +14,7 @@ import victor.training.spring.service.CurrencyConverterStatelessImpl;
 import victor.training.spring.service.HRService;
 import victor.training.spring.service.MyWSClient;
 
-import javax.annotation.PostConstruct;
-import javax.jws.Oneway;
+import jakarta.annotation.PostConstruct;
 import java.util.Arrays;
 
 @Configuration

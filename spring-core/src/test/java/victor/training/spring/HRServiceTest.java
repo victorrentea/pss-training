@@ -4,11 +4,11 @@ import static org.junit.Assert.assertNotNull;
 
 import java.text.ParseException;
 
-import junit.framework.Assert;
-import org.apache.commons.lang.time.DateUtils;
+import org.junit.Assert;
+import org.apache.commons.lang3.time.DateUtils;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-import org.mockito.Matchers;
+import org.mockito.ArgumentMatchers;
 import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.ContextConfiguration;
@@ -62,7 +62,7 @@ public class HRServiceTest {
 	@Test
 	public void callExternalWebService() throws ParseException {
 		System.out.println("XX: " + mockClient.getClass());
-		Mockito.when(mockClient.callWebService(Matchers.any())).thenReturn(10);
+		Mockito.when(mockClient.callWebService(ArgumentMatchers.any())).thenReturn(10);
 		int actual = hrService.callMyService(DateUtils.parseDate("2016-01-01", new String[]{"yyyy-MM-dd"}));
 		Assert.assertEquals(10, actual);
 //		verify(mockWsClient).callWebService("2016-01-01");

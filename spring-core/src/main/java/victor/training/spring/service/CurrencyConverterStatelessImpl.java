@@ -1,6 +1,6 @@
 package victor.training.spring.service;
 
-import javax.annotation.PostConstruct;
+import jakarta.annotation.PostConstruct;
 
 public class CurrencyConverterStatelessImpl implements CurrencyConverter {
 	

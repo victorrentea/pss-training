@@ -2,7 +2,7 @@ package victor.training.spring.dao;
 
 import javax.sql.DataSource;
 
-import org.apache.commons.lang.builder.ToStringBuilder;
+import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.beans.factory.annotation.Autowired;
 
 public abstract class BaseDao {
