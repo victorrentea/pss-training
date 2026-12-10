@@ -20,7 +20,7 @@ public class SpringDataJpa {
 	@Transactional
 	public void play() {
 		System.out.println("Enter the SPring Data JPA world: " + teacherRepo.getClass());
-		 Teacher teacher = teacherRepo.findOne(1L);
+		 Teacher teacher = teacherRepo.findById(1L).orElse(null);
 		 System.out.println(teacher);
 		 
 		 System.out.println("by name: " + teacherRepo.findByName("Tavi"));

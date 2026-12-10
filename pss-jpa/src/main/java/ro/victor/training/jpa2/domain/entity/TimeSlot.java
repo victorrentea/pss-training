@@ -2,10 +2,10 @@ package ro.victor.training.jpa2.domain.entity;
 
 import java.time.DayOfWeek;
 
-import javax.persistence.Column;
-import javax.persistence.Embeddable;
-import javax.persistence.EnumType;
-import javax.persistence.Enumerated;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embeddable;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 @Embeddable
 public class TimeSlot {
 

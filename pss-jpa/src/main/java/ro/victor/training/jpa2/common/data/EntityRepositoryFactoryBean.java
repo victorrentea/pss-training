@@ -2,11 +2,12 @@ package ro.victor.training.jpa2.common.data;
 
 import java.io.Serializable;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactory;
 import org.springframework.data.jpa.repository.support.JpaRepositoryFactoryBean;
+import org.springframework.data.jpa.repository.support.JpaRepositoryImplementation;
 import org.springframework.data.repository.core.RepositoryInformation;
 import org.springframework.data.repository.core.RepositoryMetadata;
 import org.springframework.data.repository.core.support.RepositoryFactorySupport;
@@ -39,7 +40,7 @@ public class EntityRepositoryFactoryBean<R extends JpaRepository<T, ID>, T, ID e
         
         @SuppressWarnings("unchecked")
         @Override
-        protected Object getTargetRepository(RepositoryInformation metadata) {
+        protected JpaRepositoryImplementation<?, ?> getTargetRepository(RepositoryInformation metadata, EntityManager em) {
             return new EntityRepositoryImpl<T, ID>((Class<T>)metadata.getDomainType(), em);
         }   
         

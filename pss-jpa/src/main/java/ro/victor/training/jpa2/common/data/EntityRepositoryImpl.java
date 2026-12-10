@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import javax.persistence.EntityManager;
-import javax.persistence.EntityNotFoundException;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityNotFoundException;
 
 import org.springframework.data.jpa.repository.support.SimpleJpaRepository;
 
@@ -42,11 +42,8 @@ public class EntityRepositoryImpl<T, ID extends Serializable> extends SimpleJpaR
 
 	@Override
 	public T getExactlyOne(ID id) {
-		T entity = findOne(id);
-		if (entity == null) {
-			throw new EntityNotFoundException("No " + getDomainClass().getSimpleName() + " with id " + id);
-		}
-		return entity;
+		return findById(id).orElseThrow(() ->
+			new EntityNotFoundException("No " + getDomainClass().getSimpleName() + " with id " + id));
 	}
 	
 }

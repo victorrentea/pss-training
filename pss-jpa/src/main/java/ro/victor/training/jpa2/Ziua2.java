@@ -1,8 +1,9 @@
 package ro.victor.training.jpa2;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -65,6 +66,7 @@ public class Ziua2 {
 		
 	}
 	@Autowired
+	@Lazy // self-injection is a circular reference, refused by Spring Boot 2.6+ unless lazy
 	private Ziua2 totEu;
 	
 	@Autowired

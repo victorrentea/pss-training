@@ -3,10 +3,8 @@ package ro.victor.training.jpa2;
 import java.util.Random;
 import java.util.Set;
 
-import javax.persistence.EntityManager;
-import javax.transaction.TransactionScoped;
+import jakarta.persistence.EntityManager;
 
-import org.h2.engine.SysProperties;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -97,7 +95,7 @@ public class Playground {
 		//org.hibernate.LazyInitializationException: failed to lazily initialize a collection of role: ro.victor.training.jpa2.domain.entity.Teacher.heldSubjects, could not initialize proxy - no Session
 
 		Teacher teacher = em.createQuery(
-				"SELECT t FROM Teacher t LEFT JOIN FETCH t.heldSubjects WHERE t.id = ?", 
+				"SELECT t FROM Teacher t LEFT JOIN FETCH t.heldSubjects WHERE t.id = ?1", 
 				Teacher.class)
 				.setParameter(1, 1L)
 				.getResultList()

@@ -1,6 +1,6 @@
 package ro.victor.training.jpa2;
 
-import javax.persistence.EntityManager;
+import jakarta.persistence.EntityManager;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -30,13 +30,13 @@ public class Jpql {
 		curs.getTeachers().add(t);
 		em.persist(curs);
 		 
-		 Teacher tt = em.createQuery("SELECT t FROM Teacher t LEFT JOIN FETCH t.details WHERE t.name = ?", Teacher.class)
+		 Teacher tt = em.createQuery("SELECT t FROM Teacher t LEFT JOIN FETCH t.details WHERE t.name = ?1", Teacher.class)
 				 .setParameter(1, "Tavi")
 				 .getSingleResult();
 		 System.out.println("Gata metoda : " + tt);
 		 
 		 System.out.println("Cursurile: " + 
-				 em.createQuery("SELECT c FROM CourseActivity c JOIN c.teachers t WHERE t.name = ?", CourseActivity.class)
+				 em.createQuery("SELECT c FROM CourseActivity c JOIN c.teachers t WHERE t.name = ?1", CourseActivity.class)
 			 .setParameter(1, "Tavi")
 			 .getResultList());
 		 
